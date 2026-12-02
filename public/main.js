@@ -27,10 +27,7 @@ if ('IntersectionObserver' in window) {
 
 // Interactive demo.
 const demoRoot = document.getElementById('demo-root');
-if (demoRoot) {
-  const demo = mountDemo(demoRoot);
-  document.getElementById('demo-reset')?.addEventListener('click', () => demo.reset());
-}
+if (demoRoot) mountDemo(demoRoot);
 
 // Feature vignettes.
 const vignettes = { 'fx-blocks': blocksVignette, 'fx-cards': cardsVignette, 'fx-focus': focusVignette, 'fx-pdf': pdfVignette };

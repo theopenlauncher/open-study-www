@@ -289,14 +289,6 @@ kbd {
   padding: clamp(12px, 4vw, 56px);
   border: 1px solid #EFEBE3;
 }
-.showcase-caption {
-  max-width: 720px;
-  margin: 20px auto 0;
-  display: flex; align-items: flex-start; justify-content: center; gap: 16px;
-  font-size: 14px; color: var(--text-2); text-align: left;
-}
-.showcase-caption p { flex: 1; padding-top: 6px; }
-.showcase-caption strong { color: var(--text); font-weight: 600; }
 .demo-noscript { padding: 48px; text-align: center; color: var(--text-2); }
 
 /* Sections -------------------------------------------------------------- */
@@ -688,7 +680,6 @@ kbd {
   .hero-actions { width: 100%; flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }
   .hero-line { display: inline; }
-  .showcase-caption { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
   .more-list { grid-template-columns: 1fr; gap: 24px; }
   .facts { grid-template-columns: 1fr; gap: 24px; }
   .feature-demo { border-radius: 18px; min-height: 0; padding: 16px; }
