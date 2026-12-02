@@ -94,30 +94,118 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero">
-      <a class="hero-pill reveal" href="https://github.com/theopenlauncher/open-study/releases" rel="noopener">
-        <span class="hero-pill-badge">New</span>
-        <span>Version 1.0 is out for macOS</span>
-        <svg class="i" aria-hidden="true"><use href="#i-chev-right"/></svg>
-      </a>
-      <h1 class="hero-title reveal">
-        <span class="hero-line">Everything you study,</span>
-        <span class="hero-line">on one <em>calm</em> desk.</span>
-      </h1>
-      <p class="hero-sub reveal">
-        Open Study keeps your notes, flashcards, PDFs, quizzes, tasks and a focus timer together, organised by subject — so you spend your time learning, not switching apps.
-      </p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary btn-lg" href="https://github.com/theopenlauncher/open-study/releases/download/v1.0.0-prod/open-study.v1.0.0-prod.zip" rel="noopener">
-          <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download for macOS
-        </a>
-        <a class="btn btn-secondary btn-lg" href="https://github.com/theopenlauncher/open-study" rel="noopener">
-          <svg class="i i-fill" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub
-        </a>
+    <!-- Hero, set on a painted sky that runs down behind the top of the demo -->
+    <div class="hero-band">
+      <div class="sky" aria-hidden="true">
+        <svg class="sky-defs" width="0" height="0" focusable="false">
+          <defs>
+            <!-- Soft, billowy edges: blur the shapes, then push them around with noise. -->
+            <filter id="cloud-billow" filterUnits="userSpaceOnUse" x="-400" y="-200" width="2400" height="1500">
+              <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="5" seed="7" result="noise"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur"/>
+              <feDisplacementMap in="blur" in2="noise" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="cloud-wisp" filterUnits="userSpaceOnUse" x="-400" y="-200" width="2400" height="1500">
+              <feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="3" seed="2" result="noise"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+              <feDisplacementMap in="blur" in2="noise" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <linearGradient id="hill-far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9ED27A"/><stop offset="1" stop-color="#6FB25A"/>
+            </linearGradient>
+            <linearGradient id="hill-near" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7CC35C"/><stop offset="1" stop-color="#3F8F45"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- High, thin cloud -->
+        <div class="sky-layer sky-layer-high">
+          <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" focusable="false">
+            <g filter="url(#cloud-wisp)" fill="#FFFFFF" opacity=".55">
+              <ellipse cx="230" cy="150" rx="210" ry="26"/>
+              <ellipse cx="380" cy="190" rx="150" ry="18"/>
+              <ellipse cx="1330" cy="120" rx="240" ry="24"/>
+              <ellipse cx="1230" cy="170" rx="140" ry="16"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Cloud banks on either side and along the horizon -->
+        <div class="sky-layer sky-layer-banks">
+          <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" focusable="false">
+            <g filter="url(#cloud-billow)">
+              <!-- Shaded undersides, lit bodies, then sunlit crowns -->
+              <g fill="#AFC3DA">
+                <circle cx="70" cy="1008" r="240"/><circle cx="258" cy="982" r="210"/><circle cx="437" cy="1016" r="180"/><circle cx="8" cy="798" r="190"/>
+                <circle cx="177" cy="774" r="170"/><circle cx="336" cy="828" r="140"/><circle cx="86" cy="618" r="140"/><circle cx="225" cy="644" r="120"/>
+                <circle cx="24" cy="492" r="110"/><circle cx="144" cy="468" r="90"/><circle cx="384" cy="699" r="95"/><circle cx="524" cy="882" r="110"/>
+                <circle cx="1550" cy="1008" r="240"/><circle cx="1358" cy="982" r="210"/><circle cx="1177" cy="1016" r="180"/><circle cx="1608" cy="798" r="190"/>
+                <circle cx="1437" cy="774" r="170"/><circle cx="1276" cy="828" r="140"/><circle cx="1526" cy="618" r="140"/><circle cx="1385" cy="644" r="120"/>
+                <circle cx="1584" cy="492" r="110"/><circle cx="1464" cy="468" r="90"/><circle cx="1224" cy="699" r="95"/><circle cx="1084" cy="882" r="110"/>
+                <circle cx="602" cy="652" r="60"/><circle cx="693" cy="639" r="70"/><circle cx="792" cy="647" r="62"/><circle cx="893" cy="634" r="72"/>
+                <circle cx="992" cy="652" r="58"/><circle cx="542" cy="670" r="50"/><circle cx="1062" cy="665" r="50"/>
+              </g>
+              <g fill="#E6EEF7">
+                <circle cx="50" cy="960" r="211"/><circle cx="242" cy="940" r="185"/><circle cx="423" cy="980" r="158"/><circle cx="-8" cy="760" r="167"/>
+                <circle cx="163" cy="740" r="150"/><circle cx="324" cy="800" r="123"/><circle cx="74" cy="590" r="123"/><circle cx="215" cy="620" r="106"/>
+                <circle cx="16" cy="470" r="97"/><circle cx="136" cy="450" r="79"/><circle cx="376" cy="680" r="84"/><circle cx="516" cy="860" r="97"/>
+                <circle cx="1530" cy="960" r="211"/><circle cx="1342" cy="940" r="185"/><circle cx="1163" cy="980" r="158"/><circle cx="1592" cy="760" r="167"/>
+                <circle cx="1423" cy="740" r="150"/><circle cx="1264" cy="800" r="123"/><circle cx="1514" cy="590" r="123"/><circle cx="1375" cy="620" r="106"/>
+                <circle cx="1576" cy="470" r="97"/><circle cx="1456" cy="450" r="79"/><circle cx="1216" cy="680" r="84"/><circle cx="1076" cy="860" r="97"/>
+                <circle cx="598" cy="640" r="53"/><circle cx="687" cy="625" r="62"/><circle cx="788" cy="635" r="55"/><circle cx="887" cy="620" r="63"/>
+                <circle cx="988" cy="640" r="51"/><circle cx="538" cy="660" r="44"/><circle cx="1058" cy="655" r="44"/>
+              </g>
+              <g fill="#FFFFFF">
+                <circle cx="26" cy="922" r="144"/><circle cx="221" cy="906" r="126"/><circle cx="405" cy="951" r="108"/><circle cx="-27" cy="730" r="114"/>
+                <circle cx="146" cy="713" r="102"/><circle cx="310" cy="778" r="84"/><circle cx="60" cy="568" r="84"/><circle cx="203" cy="601" r="72"/>
+                <circle cx="5" cy="452" r="66"/><circle cx="127" cy="436" r="54"/><circle cx="367" cy="665" r="57"/><circle cx="505" cy="842" r="66"/>
+                <circle cx="1506" cy="922" r="144"/><circle cx="1321" cy="906" r="126"/><circle cx="1145" cy="951" r="108"/><circle cx="1573" cy="730" r="114"/>
+                <circle cx="1406" cy="713" r="102"/><circle cx="1250" cy="778" r="84"/><circle cx="1500" cy="568" r="84"/><circle cx="1363" cy="601" r="72"/>
+                <circle cx="1565" cy="452" r="66"/><circle cx="1447" cy="436" r="54"/><circle cx="1207" cy="665" r="57"/><circle cx="1065" cy="842" r="66"/>
+                <circle cx="592" cy="630" r="36"/><circle cx="680" cy="614" r="42"/><circle cx="781" cy="625" r="37"/><circle cx="880" cy="608" r="43"/>
+                <circle cx="982" cy="631" r="35"/><circle cx="533" cy="652" r="30"/><circle cx="1053" cy="647" r="30"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Rolling hills, mostly hidden behind the demo -->
+        <svg class="sky-hills" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <path fill="url(#hill-far)" d="M0 150C220 80 420 120 600 170S1000 200 1200 140 1500 70 1600 110V300H0Z"/>
+          <path fill="url(#hill-near)" d="M0 190C160 140 300 170 430 220S640 300 640 300H0ZM1600 170C1440 130 1300 170 1180 230S980 300 980 300H1600Z"/>
+          <g stroke="#2F7A3A" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55">
+            <path d="M40 250q4-26 14-40M62 258q-2-30 8-46M90 255q6-22 18-32M1540 240q-4-26-14-40M1515 252q2-30-8-46M1488 250q-6-22-18-32"/>
+          </g>
+        </svg>
+
+        <div class="sky-grain"></div>
       </div>
-      <p class="hero-meta reveal">Free and open source · macOS 14 Sonoma or later · No account needed</p>
-    </section>
+
+      <section class="hero">
+        <a class="hero-pill reveal" href="https://github.com/theopenlauncher/open-study/releases" rel="noopener">
+          <span class="hero-pill-badge">New</span>
+          <span>Version 1.0 is out for macOS</span>
+          <svg class="i" aria-hidden="true"><use href="#i-chev-right"/></svg>
+        </a>
+        <h1 class="hero-title reveal">
+          <span class="hero-line">Everything you study,</span>
+          <span class="hero-line">on one <em>calm</em> desk.</span>
+        </h1>
+        <p class="hero-sub reveal">
+          Open Study keeps your notes, flashcards, PDFs, quizzes, tasks and a focus timer together, organised by subject — so you spend your time learning, not switching apps.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary btn-lg" href="https://github.com/theopenlauncher/open-study/releases/download/v1.0.0-prod/open-study.v1.0.0-prod.zip" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download for macOS
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/theopenlauncher/open-study" rel="noopener">
+            <svg class="i i-fill" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub
+          </a>
+        </div>
+        <p class="hero-meta reveal">Free and open source · macOS 14 Sonoma or later · No account needed</p>
+      </section>
+    </div>
 
     <!-- Interactive showcase -->
     <section class="showcase" id="demo" aria-labelledby="demo-title">

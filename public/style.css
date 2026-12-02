@@ -167,6 +167,62 @@ kbd {
 .nav-link .i { font-size: 16px; }
 .nav-links .btn { margin-left: 8px; }
 
+/* Sky ------------------------------------------------------------------- */
+/* A painted sky behind the hero. It runs down behind the top of the demo
+   (--sky-overlap), which sits on it like a window on a hillside. */
+.hero-band {
+  --sky-inset: clamp(8px, 1.6vw, 24px);
+  --sky-overlap: clamp(160px, 24vw, 340px);
+  position: relative;
+  isolation: isolate;
+  padding-top: 8px;
+
+  /* Text on the sky reads in a cool navy rather than the page's warm greys. */
+  --text: #10233A;
+  --text-2: #2A4560;
+  --text-3: #3A5670;
+  color: var(--text);
+}
+.sky {
+  position: absolute; z-index: -1;
+  top: 8px; left: var(--sky-inset); right: var(--sky-inset);
+  bottom: calc(-1 * var(--sky-overlap));
+  border-radius: clamp(20px, 3vw, 32px);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 100%, #F4F8FB 0%, rgba(244, 248, 251, 0) 60%),
+    linear-gradient(180deg, #3D9EEB 0%, #5DB2F1 26%, #93CBF5 52%, #C7E2F7 74%, #E8F2F9 100%);
+}
+.sky-defs { position: absolute; }
+.sky-layer, .sky-grain { position: absolute; inset: 0; }
+.sky-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Drift is applied to plain HTML layers so the filtered SVG is painted once
+   and only moved by the compositor. Layers overhang the sides so a drifting
+   edge never shows. */
+.sky-layer { will-change: transform; }
+.sky-layer-high { inset: 0 -6%; animation: sky-drift 70s ease-in-out infinite alternate; }
+.sky-layer-banks { inset: 0 -3%; animation: sky-drift 48s ease-in-out infinite alternate-reverse; }
+.sky-hills {
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: clamp(140px, 22vw, 300px);
+}
+.sky-grain {
+  opacity: .22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes sky-drift {
+  from { transform: translate3d(-2%, 0, 0); }
+  to   { transform: translate3d(2%, 0, 0); }
+}
+
+/* The demo sits on the sky as a framed window. */
+.hero-band + .showcase { position: relative; z-index: 1; }
+.hero-band + .showcase .desk {
+  border-color: rgba(255, 255, 255, .7);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .28), 0 30px 80px -24px rgba(20, 50, 90, .35);
+}
+
 /* Hero ------------------------------------------------------------------ */
 .hero {
   max-width: 880px;
